@@ -1,0 +1,75 @@
+{
+  "name": "Finite pivot extraction — Grew v1.0.0",
+  "description": "Select every finite VERB and AUX, regardless of DEPREL. Use the immediate governor of AUX for pivot_function and arguments. Only the finite token itself anchors pivot_rel. Language profiles change exported columns only. All input corpora share one workbook per run.",
+  "grew_config": "ud",
+  "grew_patterns": [
+    {
+      "id": "finite_verb",
+      "pivot_node": "P",
+      "request_pattern": "pattern { P[upos=VERB, VerbForm=Fin] }",
+      "description": "Select every finite VERB. Keep its own full DEPREL."
+    },
+    {
+      "id": "finite_aux",
+      "pivot_node": "P",
+      "request_pattern": "pattern { P[upos=AUX, VerbForm=Fin] }",
+      "description": "Select every finite AUX, including copulas. Read its immediate governor’s DEPREL when available."
+    }
+  ],
+  "finite_upos": [
+    "VERB",
+    "AUX"
+  ],
+  "finite_feature": {
+    "VerbForm": "Fin"
+  },
+  "coordination_relation": "conj",
+  "follow_coordination": true,
+  "subject_relations": [
+    "nsubj",
+    "nsubj:pass"
+  ],
+  "object_relations": [
+    "obj"
+  ],
+  "expletive_relations": [
+    "expl",
+    "expl:impers",
+    "expl:pass"
+  ],
+  "determiner_relations": [
+    "det"
+  ],
+  "mark_relations": [
+    "mark"
+  ],
+  "cc_relations": [
+    "cc"
+  ],
+  "discourse_relations": [
+    "discourse:enunc"
+  ],
+  "multi_value_separator": " | ",
+  "language_profiles": {
+    "fr": {
+      "name": "French",
+      "exclude_fields": []
+    },
+    "oc": {
+      "name": "Old Occitan",
+      "exclude_fields": [
+        "expl_il_form",
+        "expl_il_position"
+      ]
+    },
+    "ga": {
+      "name": "Gascon (project-specific code)",
+      "exclude_fields": [
+        "expl_il_form",
+        "expl_il_position"
+      ]
+    }
+  },
+  "relative_clause_relation": "acl:relcl",
+  "relative_pron_type": "Rel"
+}

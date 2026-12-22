@@ -1,0 +1,21 @@
+# Python environments and cache files
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local corpora and generated workbooks
+/Files/
+/pivot_results/
+/results*/
+*.conllu
+!/examples/*.conllu
+*.xlsx
+*.xls
+*.csv
+~$*
+
+# Local editor and OS files
+.DS_Store
+.vscode/
+.idea/

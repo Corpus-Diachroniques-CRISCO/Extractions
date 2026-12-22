@@ -1,0 +1,2 @@
+# The OCaml grewpy_backend must be installed separately (see README).
+grewpy==0.7.2
